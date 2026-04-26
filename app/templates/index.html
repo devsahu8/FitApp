@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    <p>{{ form.egg.label }}<br> {{ form.egg() }}</p>
+    <p>{{ form.roti.label }}<br> {{ form.roti() }}</p>
+    <p>{{ form.rice.label }}<br> {{ form.rice() }}</p>
+    <p>{{ form.chicken.label }}<br> {{ form.chicken() }}</p>
+
+    <p>
+        {{ form.extra.label }}<br>
+        {% for subfield in form.extra %}{{ subfield }} {{ subfield.label }} {% endfor %}
+    </p>
+
+    <p>
+        {{ form.oily.label }}<br>
+        {% for subfield in form.oily %}{{ subfield }} {{ subfield.label }} {% endfor %}
+    </p>
+
+    <p>{{ form.submit() }}</p>
+</form>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Your Progress History</h2>
+
+    {% if stats %}
+    <table border="1" style="width:100%; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="background-color: #eee;">
+                <th style="padding: 8px;">Date</th>
+                <th style="padding: 8px;">Protein</th>
+                <th style="padding: 8px;">Carbs</th>
+                <th style="padding: 8px;">Fat</th>
+                <th style="padding: 8px;">100g Protein?</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for stat in stats %}
+            <tr>
+                <td style="padding: 8px;">{{ stat.date.strftime('%Y-%m-%d') }}</td>
+                <td style="padding: 8px;">{{ stat.protien }}g</td> <td style="padding: 8px;">{{ stat.carb }}g</td>
+                <td style="padding: 8px;">{{ stat.fat }}g</td>
+                <td style="padding: 8px;">{{ stat.healthy }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No stats found yet. Start by <a href="{{ url_for('index') }}">logging your food</a>.</p>
+    {% endif %}
+
+    <div style="margin-top: 20px;">
+        <a href="{{ url_for('index') }}">← Back to Home</a>
+    </div>
+{% endblock %}

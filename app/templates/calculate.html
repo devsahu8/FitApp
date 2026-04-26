@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Results for Today</h2>
+    
+    <ul>
+        <li><strong>Total Calories:</strong> {{ calories }} kcal</li>
+        <li><strong>Protein:</strong> {{ protein }}g</li>
+        <li><strong>Carbs:</strong> {{ carbs }}g</li>
+        <li><strong>Fat:</strong> {{ fat }}g</li>
+    </ul>
+
+    <hr>
+
+    <p><strong>Extra added:</strong> {{ extra|capitalize }}</p>
+    <p><strong>Oily food included:</strong> {{ oily|capitalize }}</p>
+    
+    <h3>Met Protein Goal (100g+): {{ healthy }}</h3>
+
+    <div style="margin-top: 20px;">
+        <a href="{{ url_for('index') }}">← Log more food</a>
+    </div>
+
+{% endblock %}

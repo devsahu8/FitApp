@@ -1,0 +1,2 @@
+FLASK_APP=fitApp.py
+FLASK_DEBUG=1
